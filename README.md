@@ -5,7 +5,7 @@
 - <https://100bcards.pbhh.net/>
 - <https://100bcards.com/>
 
-没有构建步骤。`index.html` 只直接引用 `styles.css`、`js/i18n/index.js` 和 `js/i18n/loader.js`；loader 根据浏览器语言只下载 en 加当前语言包，再按顺序加载 `js/data.js` 和 `js/app.js`。其余语言包在切换语言时按需加载。
+没有构建步骤。`index.html` 只直接引用 `styles.css`、`js/i18n/index.js` 和 `js/i18n/loader.js`；loader 按浏览器语言只加载需要的包：中文和繁体不加载语言包，其他语言加载 `en`（兜底）加当前语言包，然后加载 `js/data.js` 和 `js/app.js`。各语言的愿望模板（`wishTemplates`）也放在语言包里，只在当前语言展开。
 
 ## 目录结构
 
@@ -17,7 +17,7 @@ js/app.js               游戏逻辑、卡池、抽卡、存档
 js/i18n/
   index.js              window.I18N 注册表
   loader.js             按浏览器语言加载 en + 当前语言包，再加载 data/app
-  en.js / ja.js / ...   各语言包（zh 直接用页面里的中文；zh-Hant 也没有文件，运行时由 toHant 转繁体；ko 等 13 种语言的愿望文本已合并进各自语言包）
+  en.js / ja.js / ...   各语言包（含该语言的文本和愿望模板 `wishTemplates`；zh 直接用页面里的中文；zh-Hant 没有文件，运行时由 toHant 转繁体）
 scripts/
   bump_assets.py        按资源内容重写 index.html 的 ?v= 版本号
   sync_deploy.py        bump + 对比远端 md5 + 只上传有变化的文件

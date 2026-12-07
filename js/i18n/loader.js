@@ -27,9 +27,14 @@
     }
 
     const lang = pick();
-    const files = ['js/i18n/en.js'];
-    if (lang !== 'en' && lang !== 'zh' && lang !== 'zh-Hant')
-        files.push('js/i18n/' + lang + '.js');
+    // zh and zh-Hant are produced from the Chinese source text; every other language
+    // loads en.js as its fallback pack, plus its own pack when it is not English.
+    const files = [];
+    if (lang !== 'zh' && lang !== 'zh-Hant') {
+        files.push('js/i18n/en.js');
+        if (lang !== 'en')
+            files.push('js/i18n/' + lang + '.js');
+    }
     files.push('js/data.js', 'js/app.js');
 
     function next(i) {
