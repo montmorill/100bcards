@@ -7,10 +7,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'index.html'
 PATTERN = re.compile(r'(?P<attr>\b(?:src|href))="(?P<path>(?!https?:|//|data:|#)[^"?]+\.(?:css|js))(?:\?v=[^"]*)?"')
+# Some assets are fetched by js/i18n/loader.js or app.js at runtime instead of a
+# static index.html tag, so list them explicitly.
+EXTRA_ASSETS = ['js/data.js', 'js/app.js']
 
 
 def asset_paths(html):
-    return sorted({m.group('path') for m in PATTERN.finditer(html)})
+    refs = {m.group('path') for m in PATTERN.finditer(html)}
+    refs.update(EXTRA_ASSETS)
+    refs.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'js/i18n').glob('*.js'))
+    return sorted(refs)
 
 
 def build_id(paths):
