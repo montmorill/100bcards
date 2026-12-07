@@ -34,8 +34,11 @@
         files.push('js/i18n/en.js');
         if (lang !== 'en')
             files.push('js/i18n/' + lang + '.js');
+        files.push('js/i18n/names.js');
     }
-    files.push('js/data.js', 'js/app.js');
+    if (lang === 'ja' || lang === 'zh-Hant')
+        files.push('js/i18n/traditional.js');
+    files.push('js/i18n/late.js', 'data/abilities.js', 'data/historical.js', 'data/world.js', 'js/app.js');
 
     function next(i) {
         if (i >= files.length)
