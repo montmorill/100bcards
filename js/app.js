@@ -18049,11 +18049,11 @@ void main(){
                 for (const el of document.querySelectorAll('[data-entry]'))
                     el.innerHTML = ENTRY_ICONS[el.dataset.entry];
 
-                /* ---------- market: the shelf resets on each quarter hour ---------- */
+                /* ---------- market: the shelf resets every five minutes ---------- */
                 const dayKey = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-                const SHELF_INTERVAL = 15 * 60 * 1000;
+                const SHELF_INTERVAL = 5 * 60 * 1000;
                 const shelfSlot = now => Math.floor(now / SHELF_INTERVAL);
-                const slotKey = now => '15m#' + shelfSlot(now);
+                const slotKey = now => '5m#' + shelfSlot(now);
                 const SHELF_WEIGHTS = [[30, 'normal'], [12, 'blue'], [6, 'purple'], [2, 'gold']];
                 const shelfKinds = shelf => Object.keys(PACK_KINDS).filter(k => PACK_KINDS[k].shelf === shelf);
                 const SHELF_TIER = {
@@ -18108,10 +18108,10 @@ void main(){
                     return (Math.floor((m.goldClaimLevel ?? 0) / 10) + 1) * 10;
                 }
                 const goldTaken = m => save.level.lv < goldNeed(m);
-                // five basic packs, taken again five minutes after each claim
+                // five basic packs, taken again three minutes after each claim
                 const BASE_GIFT = BASIC_PACK
                   , BASE_GIFT_N = 5
-                  , BASE_CD = 5 * 60 * 1000;
+                  , BASE_CD = 3 * 60 * 1000;
                 const baseLeft = m => Math.max(0, (m.baseAt ?? 0) + BASE_CD - Date.now());
                 function updateMarketDot() {
                     const m = marketState()
