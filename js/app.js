@@ -10196,7 +10196,6 @@ void main(){
                             I18N[lang].pats[entry.key] = entry.value;
                     }
                 }
-                const I18N_SHARED_WISH = new Set(['ko', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'ar', 'hi', 'id', 'tr', 'vi', 'th']);
                 const i18nLoads = new Map();
                 function loadI18NFile(file) {
                     return new Promise( (resolve, reject) => {
@@ -10218,8 +10217,6 @@ void main(){
                             if (!I18N.en?.ready)
                                 await loadI18NFile('en.js');
                             await loadI18NFile(code + '.js');
-                            if (I18N_SHARED_WISH.has(code))
-                                await loadI18NFile('wish-' + code + '.js');
                             applyLateI18N(code);
                         }
                         )().finally( () => i18nLoads.delete(code)));

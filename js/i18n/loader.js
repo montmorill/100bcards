@@ -3,7 +3,6 @@
 (function () {
     'use strict';
     const LANGS = ['en', 'zh', 'zh-Hant', 'ja', 'ko', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'ar', 'hi', 'id', 'tr', 'vi', 'th'];
-    const SHARED_WISH = new Set(['ko', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'ar', 'hi', 'id', 'tr', 'vi', 'th']);
     const self = document.currentScript;
     const build = self ? new URL(self.src, location.href).searchParams.get('v') || '' : '';
     window.__BUILD__ = build;
@@ -31,8 +30,6 @@
     const files = ['js/i18n/en.js'];
     if (lang !== 'en' && lang !== 'zh')
         files.push('js/i18n/' + lang + '.js');
-    if (SHARED_WISH.has(lang))
-        files.push('js/i18n/wish-' + lang + '.js');
     files.push('js/data.js', 'js/app.js');
 
     function next(i) {
