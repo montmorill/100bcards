@@ -17,7 +17,7 @@ js/app.js               游戏逻辑、卡池、抽卡、存档
 js/i18n/
   index.js              window.I18N 注册表
   loader.js             按浏览器语言加载 en + 当前语言包，再加载 data/app
-  en.js / ja.js / ...   各语言包（zh 直接用页面里的中文，不需要包；ko 等 13 种语言的愿望文本已合并进各自语言包）
+  en.js / ja.js / ...   各语言包（zh 直接用页面里的中文；zh-Hant 也没有文件，运行时由 toHant 转繁体；ko 等 13 种语言的愿望文本已合并进各自语言包）
 scripts/
   bump_assets.py        按资源内容重写 index.html 的 ?v= 版本号
   sync_deploy.py        bump + 对比远端 md5 + 只上传有变化的文件
