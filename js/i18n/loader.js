@@ -28,7 +28,7 @@
 
     const lang = pick();
     const files = ['js/i18n/en.js'];
-    if (lang !== 'en' && lang !== 'zh')
+    if (lang !== 'en' && lang !== 'zh' && lang !== 'zh-Hant')
         files.push('js/i18n/' + lang + '.js');
     files.push('js/data.js', 'js/app.js');
 
