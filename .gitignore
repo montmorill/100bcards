@@ -1,0 +1,13 @@
+# 本地工作目录：测试脚本、抓取数据、浏览器 profile、备份
+.tmp/
+.data/
+.backup/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
