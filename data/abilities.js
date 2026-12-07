@@ -56,14 +56,14 @@ const SKILLS = `-190000|10|0:厨艺:把不同食材、火候和调味组合成�
     return entries.split('/').map(entry => {
         const [index, name, description] = entry.split(':');
         return {
-            seed: Number(index) + TRAITS.length,
-            name,
-            description: description + '。',
-            since: Number(since),
-            until: until ? Number(until) : Infinity,
-            minAge: Number(minAge) * 12
+          seed: Number(index) + TRAITS.length,
+          name,
+          description: description + '。',
+          since: Number(since),
+          until: until ? Number(until) : Infinity,
+          minAge: Number(minAge) * 12
         };
-    }
+      }
     );
-}
+  }
 );

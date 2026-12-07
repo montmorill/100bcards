@@ -9,21 +9,21 @@
 
     // Same order as app.js detectLang(): saved choice, then browser languages, then Chinese.
     function pick() {
-        try {
-            const saved = localStorage.getItem('archive-lang');
-            if (LANGS.includes(saved))
-                return saved;
-        } catch (e) {}
-        const preferred = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-        for (const locale of preferred) {
-            if (!locale)
-                continue;
-            const [base, variant] = locale.toLowerCase().split(/[-_]/);
-            const code = base === 'zh' && ['hant', 'tw', 'hk', 'mo'].includes(variant) ? 'zh-Hant' : base;
-            if (LANGS.includes(code))
-                return code;
-        }
-        return 'zh';
+      try {
+        const saved = localStorage.getItem('archive-lang');
+        if (LANGS.includes(saved))
+          return saved;
+      } catch (e) {}
+      const preferred = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+      for (const locale of preferred) {
+        if (!locale)
+          continue;
+        const [base, variant] = locale.toLowerCase().split(/[-_]/);
+        const code = base === 'zh' && ['hant', 'tw', 'hk', 'mo'].includes(variant) ? 'zh-Hant' : base;
+        if (LANGS.includes(code))
+          return code;
+      }
+      return 'zh';
     }
 
     const lang = pick();
@@ -31,27 +31,26 @@
     // loads en.js as its fallback pack, plus its own pack when it is not English.
     const files = [];
     if (lang !== 'zh' && lang !== 'zh-Hant') {
-        files.push('js/i18n/en.js');
-        if (lang !== 'en')
-            files.push('js/i18n/' + lang + '.js');
-        files.push('js/i18n/names.js');
+      files.push('js/i18n/en.js');
+      if (lang !== 'en')
+        files.push('js/i18n/' + lang + '.js');
     }
     if (lang === 'ja' || lang === 'zh-Hant')
-        files.push('js/i18n/traditional.js');
-    files.push('js/i18n/late.js', 'data/abilities.js', 'data/historical.js', 'data/world.js', 'js/app.js');
+      files.push('js/i18n/traditional.js');
+    files.push('js/i18n/names.js', 'js/i18n/late.js', 'data/abilities.js', 'data/historical.js', 'data/world.js', 'js/app.js');
 
     function next(i) {
-        if (i >= files.length)
-            return;
-        const el = document.createElement('script');
-        el.src = files[i] + (build ? '?v=' + build : '');
-        el.async = false;
-        el.onload = () => next(i + 1);
-        el.onerror = () => {
-            console.error('failed to load ' + files[i]);
-            next(i + 1);
-        };
-        document.head.appendChild(el);
+      if (i >= files.length)
+      return;
+      const el = document.createElement('script');
+      el.src = files[i] + (build ? '?v=' + build : '');
+      el.async = false;
+      el.onload = () => next(i + 1);
+      el.onerror = () => {
+        console.error('failed to load ' + files[i]);
+        next(i + 1);
+      };
+      document.head.appendChild(el);
     }
     next(0);
-})();
+  })();
